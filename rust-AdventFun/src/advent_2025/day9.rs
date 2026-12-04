@@ -71,6 +71,8 @@ impl Polygon {
     //      ________________
     //           ____________
     //   ________|
+
+    #[allow(unused)]
     #[allow(dead_code,unused_variables)]
     fn is_coord_inside(&mut self, coord: &Coord) -> bool {
         if self.cache.contains_key(coord) {

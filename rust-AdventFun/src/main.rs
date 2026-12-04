@@ -2,6 +2,7 @@ use std::env;
 
 mod advent_io;
 mod advent_2025;
+mod advent_2026;
 
 #[allow(clippy::uninlined_format_args)]
 fn main() { 
@@ -9,18 +10,40 @@ fn main() {
     let mut args_iter = args.iter();
     args_iter.next();
     let mut day = "0";
+    let mut year = "2025";
 
     // TODO Implement test 
     println!("Args: {:?}", args);
     while let Some(ref mut arg) = args_iter.next() {
         match arg.as_str() { 
-            "day" => {
+            "--day" => {
                 day = args_iter.next().expect("Expect a parameter for day");
+            },
+            "--year" => {
+                year = args_iter.next().expect("Expect a parameter for year")
             },
             value => println!("Arg: {} unexpected. Usage for specific day include --day #", value)
         }
     }
 
+    match year {
+        "2025" => run_2025(day),
+        "2026" => run_2026(day),
+        _      => (),
+    }
+}
+
+fn run_2026(day: &str) {
+    match day { 
+        "1" => advent_2026::day1::run_with_data(),
+        rest => {
+            println!("Invalid or unimplemented --day: {}", rest);
+            advent_2026::day1::run_with_test_data();
+        }
+    }
+}
+
+fn run_2025(day: &str) {
     match day {
         "1" => advent_2025::day1::run_day_one_all(),
         "2" => advent_2025::day2::run_with_data(),
@@ -39,5 +62,4 @@ fn main() {
             advent_2025::day12::run_with_data();
         }
     }
-    
 }

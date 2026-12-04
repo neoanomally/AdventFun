@@ -4,8 +4,16 @@ use std::fs::File;
 use std::path::{PathBuf};
 
 
-
 pub fn read2025(child: &str) -> Vec<String> {
+    read_with_year("twentyfive", child)
+}
+
+#[allow(unused)]
+pub fn read2026(child: &str) -> Vec<String> {
+    read_with_year("twentysix", child)
+}
+
+pub fn read_with_year(year: &str, child: &str) -> Vec<String> {
     let config = read_default_config();
 
     let data_path = config.get("advent_data")
@@ -13,18 +21,18 @@ pub fn read2025(child: &str) -> Vec<String> {
 
     let mut path = PathBuf::new();
     path.push(data_path);
-    path.push("twentyfive");
+    path.push(year);
     path.push(child);
-
 
     let mut buffer: Vec<String> = Vec::new();
     println!("Reading in Path: {}", path.to_str().unwrap());
+    println!("PATH: {}", path.to_str().unwrap());
     let file = File::open(&path).unwrap();
     let reader = BufReader::new(file);
 
 
     for line in reader.lines() {
-        let line = line.expect("Error reading line for 2025");
+        let line = line.expect("Error reading line for {year}");
         buffer.push(line);
     }
 
