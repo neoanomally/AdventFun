@@ -36,9 +36,10 @@ fn main() {
 fn run_2026(day: &str) {
     match day { 
         "1" => advent_2026::day1::run_with_data(),
+        "2" => advent_2026::day2::run(String::from("prod")),
         rest => {
             println!("Invalid or unimplemented --day: {}", rest);
-            advent_2026::day1::run_with_test_data();
+            advent_2026::day2::run(String::from("test"));
         }
     }
 }
